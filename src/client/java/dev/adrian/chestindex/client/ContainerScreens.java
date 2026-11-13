@@ -10,6 +10,7 @@ import dev.adrian.chestindex.mixin.client.ContainerScreenAccessor;
 import dev.adrian.chestindex.mixin.client.KeyMappingAccessor;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -25,7 +26,6 @@ public final class ContainerScreens {
 
     private static SearchButton button;
 
-    private static boolean rightWasDown;
     private static boolean draggingButton;
 
     private static boolean reportedInit;
@@ -49,6 +49,22 @@ public final class ContainerScreens {
                         () -> access.chestindex$leftPos() + access.chestindex$imageWidth(),
                         access::chestindex$topPos);
                 ClientCompat.addWidget(screen, button);
+
+                // Claim clicks before other widgets under ours (e.g. Extreme Sound Muffler) also react.
+                SearchButton created = button;
+                ScreenMouseEvents.allowMouseClick(screen).register((clicked, event) -> {
+                    if (!created.visible || !created.isMouseOver(event.x(), event.y())) return true;
+                    if (event.button() == Keys.MOUSE_RIGHT) {
+                        draggingButton = true;
+                        created.setDragging(true);
+                        return false;
+                    }
+                    if (event.button() == Keys.MOUSE_LEFT) {
+                        created.mouseClicked(event, false);
+                        return false;
+                    }
+                    return true;
+                });
             }
 
             if (!reportedInit) {
@@ -80,7 +96,6 @@ public final class ContainerScreens {
     private static void dragButton(Minecraft client) {
         SearchButton target = button;
         if (target == null || client.getWindow() == null) {
-            rightWasDown = false;
             draggingButton = false;
             return;
         }
@@ -94,10 +109,6 @@ public final class ContainerScreens {
         int mouseX = (int) (client.mouseHandler.xpos() * scaleX);
         int mouseY = (int) (client.mouseHandler.ypos() * scaleY);
 
-        if (down && !rightWasDown && target.isMouseOver(mouseX, mouseY)) {
-            draggingButton = true;
-            target.setDragging(true);
-        }
         if (draggingButton && down) {
             target.setDragging(true);
             target.setX(mouseX - SearchButton.SIZE / 2);
@@ -112,7 +123,6 @@ public final class ContainerScreens {
             config.save();
             target.setDragging(false);
         }
-        rightWasDown = down;
     }
 
     private static String menuKeyOf(AbstractContainerScreen<?> container) {
