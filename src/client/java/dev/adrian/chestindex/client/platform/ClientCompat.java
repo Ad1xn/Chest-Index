@@ -70,7 +70,10 @@ public final class ClientCompat {
     }
 
     public static void afterScreenRender(Screen screen, ScreenDraw draw) {
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.afterExtract(screen).register(
+                (target, graphics) -> draw.draw(new Gfx(graphics), graphics.mouseX(), graphics.mouseY()));
+        *///?} else if >=26.1 {
         /*net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.afterExtract(screen).register(
                 (target, graphics, mouseX, mouseY, tick) -> draw.draw(new Gfx(graphics), mouseX, mouseY));
         *///?} else {
@@ -92,6 +95,64 @@ public final class ClientCompat {
         /*return net.fabricmc.fabric.api.client.screen.v1.Screens.getWidgets(screen);
         *///?} else {
         return net.fabricmc.fabric.api.client.screen.v1.Screens.getButtons(screen);
+        //?}
+    }
+
+    public static boolean visible(AbstractWidget widget) {
+        //? if >=26.4 {
+        /*return widget.isVisible();
+        *///?} else {
+        return widget.visible;
+        //?}
+    }
+
+    public static int guiMouseX(Minecraft client) {
+        //? if >=26.4 {
+        /*return (int) client.mouseHandler.getScaledXPos(client.getWindow());
+        *///?} else {
+        return (int) (client.mouseHandler.xpos() * client.getWindow().getGuiScaledWidth()
+                / (double) client.getWindow().getScreenWidth());
+        //?}
+    }
+
+    public static int guiMouseY(Minecraft client) {
+        //? if >=26.4 {
+        /*return (int) client.mouseHandler.getScaledYPos(client.getWindow());
+        *///?} else {
+        return (int) (client.mouseHandler.ypos() * client.getWindow().getGuiScaledHeight()
+                / (double) client.getWindow().getScreenHeight());
+        //?}
+    }
+
+    public static void playClick() {
+        Minecraft client = Minecraft.getInstance();
+        //? if >=26.4 {
+        /*client.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
+                net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK));
+        *///?} else {
+        client.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
+                net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        //?}
+    }
+
+    public static com.mojang.brigadier.tree.CommandNode<?> serverCommand(Minecraft client, String name) {
+        if (client.getConnection() == null) return null;
+        //? if >=26.4 {
+        /*return ((dev.adrian.chestindex.mixin.client.CommandBoxAccessor) client.getConnection().commandSuggestions())
+                .chestindex$dispatcher().getRoot().getChild(name);
+        *///?} else {
+        return client.getConnection().getCommands().getRoot().getChild(name);
+        //?}
+    }
+
+    public static net.minecraft.world.inventory.Slot hoveredSlot(
+            net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> screen) {
+        var access = (dev.adrian.chestindex.mixin.client.ContainerScreenAccessor) screen;
+        //? if >=26.4 {
+        /*var widget = access.chestindex$hoveredSlotWidget();
+        return widget == null ? null : widget.slot();
+        *///?} else {
+        return access.chestindex$hoveredSlot();
         //?}
     }
 }

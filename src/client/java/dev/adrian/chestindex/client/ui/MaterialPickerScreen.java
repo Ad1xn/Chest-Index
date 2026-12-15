@@ -185,7 +185,15 @@ public final class MaterialPickerScreen extends Screen {
         return colon < 0 ? registryId : registryId.substring(colon + 1);
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        draw(new Gfx(graphics), mouseX, mouseY);
+    }
+    *///?} else if >=26.1 {
     /*@Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);

@@ -62,8 +62,6 @@ public final class VanillaButton {
     }
 
     public static void playClick() {
-        Minecraft client = Minecraft.getInstance();
-        client.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
-                net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        dev.adrian.chestindex.client.platform.ClientCompat.playClick();
     }
 }

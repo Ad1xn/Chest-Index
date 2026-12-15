@@ -4,7 +4,7 @@
 
 ChestIndex indexes containers across your Minecraft world and lets you search their contents — including containers in unloaded chunks.
 
-**Minecraft:** `1.21.11` · `26.2` · `26.3`  
+**Minecraft:** `1.21.11` · `26.2` · `26.3` · `26.4`  
 **Loader:** Fabric
 
 ## Features
@@ -57,6 +57,7 @@ When Litematica is installed, ChestIndex can search for containers containing ma
 ./gradlew ":1.21.11:build"
 ./gradlew ":26.2:build"
 ./gradlew ":26.3:build"
+./gradlew ":26.4:build"
 ```
 
 Needs `JAVA_HOME` on JDK 25 or newer.

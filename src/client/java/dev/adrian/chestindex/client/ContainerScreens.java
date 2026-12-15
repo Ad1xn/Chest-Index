@@ -53,7 +53,7 @@ public final class ContainerScreens {
                 // Claim clicks before other widgets under ours (e.g. Extreme Sound Muffler) also react.
                 SearchButton created = button;
                 ScreenMouseEvents.allowMouseClick(screen).register((clicked, event) -> {
-                    if (!created.visible || !created.isMouseOver(event.x(), event.y())) return true;
+                    if (!ClientCompat.visible(created) || !created.isMouseOver(event.x(), event.y())) return true;
                     if (event.button() == Keys.MOUSE_RIGHT) {
                         draggingButton = true;
                         created.setDragging(true);
@@ -102,12 +102,8 @@ public final class ContainerScreens {
 
         boolean down = Keys.rightMouseDown(client);
 
-        double scaleX = client.getWindow().getGuiScaledWidth()
-                / (double) client.getWindow().getScreenWidth();
-        double scaleY = client.getWindow().getGuiScaledHeight()
-                / (double) client.getWindow().getScreenHeight();
-        int mouseX = (int) (client.mouseHandler.xpos() * scaleX);
-        int mouseY = (int) (client.mouseHandler.ypos() * scaleY);
+        int mouseX = ClientCompat.guiMouseX(client);
+        int mouseY = ClientCompat.guiMouseY(client);
 
         if (draggingButton && down) {
             target.setDragging(true);
@@ -142,7 +138,7 @@ public final class ContainerScreens {
         if (now - lastTrigger < DEBOUNCE_MS) return;
         lastTrigger = now;
 
-        Slot hovered = ((ContainerScreenAccessor) container).chestindex$hoveredSlot();
+        Slot hovered = ClientCompat.hoveredSlot(container);
         if (hovered == null || !hovered.hasItem()) {
             ContainerSearch.sayNothingHovered();
             return;

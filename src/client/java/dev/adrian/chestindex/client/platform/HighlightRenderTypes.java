@@ -1,13 +1,27 @@
 package dev.adrian.chestindex.client.platform;
 
-//? if >=26.3 {
+//? if >=26.4 {
+/*import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import net.minecraft.client.renderer.BindGroupLayouts;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.LineRenderPipelineVariant;
+import net.minecraft.client.renderer.rendertype.LayeringTransform;
+*///?} else if >=26.3 {
 /*import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import dev.adrian.chestindex.mixin.client.RenderPipelinesAccessor;
+import net.minecraft.client.renderer.RenderPipelines;
 *///?} else {
 import com.mojang.blaze3d.pipeline.RenderPipeline;
-//?}
 import dev.adrian.chestindex.mixin.client.RenderPipelinesAccessor;
-import dev.adrian.chestindex.mixin.client.RenderTypeInvoker;
 import net.minecraft.client.renderer.RenderPipelines;
+//?}
+import dev.adrian.chestindex.mixin.client.RenderTypeInvoker;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -43,6 +57,46 @@ public final class HighlightRenderTypes {
     public static RenderType filled() {
         return RenderTypes.debugFilledBox();
     }
+    //? if >=26.4 {
+    /*private static final DepthStencilState NO_DEPTH = new DepthStencilState(CompareOp.ALWAYS_PASS, false);
+
+    private static RenderType build() {
+        return create("chestindex:lines_through_walls", RenderTypes.lines(), () -> RenderPipelines.lines(
+                new RenderPipelines.LinesParameters(new LineRenderPipelineVariant(
+                        "chestindex_through_walls", ColorTargetState.DEFAULT, NO_DEPTH, false), null)));
+    }
+
+    // Same as vanilla's debug quads, minus the depth test.
+    private static RenderType buildFilled() {
+        return create("chestindex:filled_through_walls", RenderTypes.debugFilledBox(), () -> RenderPipeline
+                .builder(RenderPipelines.GLOBALS_SNIPPET)
+                .withBindGroupLayout(BindGroupLayouts.PROJECTION)
+                .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+                .withVertexShader("core/position_color")
+                .withFragmentShader("core/position_color")
+                .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+                .withCull(false)
+                .withPrimitiveTopology(PrimitiveTopology.QUADS)
+                .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
+                .withDepthStencilState(NO_DEPTH)
+                .withLocation("pipeline/chestindex_filled_through_walls")
+                .build());
+    }
+
+    private static RenderType create(String name, RenderType fallback,
+                                     java.util.function.Supplier<RenderPipeline> pipeline) {
+        try {
+            return RenderTypeInvoker.chestindex$create(name, RenderSetup.nonOitBuilder(pipeline.get())
+                    .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
+                    .createRenderSetup());
+        } catch (Throwable t) {
+            dev.adrian.chestindex.ChestIndex.LOG.warn(
+                    "Could not build the see-through marker type {}, falling back: {}",
+                    name, t.toString());
+            return fallback;
+        }
+    }
+    *///?} else {
     private static RenderType build() {
         return build(RenderPipelinesAccessor.chestindex$linesSnippet(), RenderPipelines.LINES,
                 "chestindex_lines_through_walls", "chestindex:lines_through_walls",
@@ -99,4 +153,5 @@ public final class HighlightRenderTypes {
             return fallback;
         }
     }
+    //?}
 }

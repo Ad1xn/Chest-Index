@@ -9,7 +9,11 @@ public final class WorldHighlightHook {
 
     public static void register() {
         //? if >=26.1 {
-        /*net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.AFTER_TRANSLUCENT_TERRAIN
+        /*//? if >=26.4 {
+        /^net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.COLLECT_SUBMITS
+        ^///?} else {
+        net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.AFTER_TRANSLUCENT_TERRAIN
+        //?}
                 .register(context -> {
                     ContainerHighlight.get().turnTowardsTarget();
                     if (!ContainerHighlight.get().hasBoxes()) return;
@@ -65,7 +69,7 @@ public final class WorldHighlightHook {
     }
 
     //? if >=26.1 {
-    /*    private static Vec3 camera() {
+        /*private static Vec3 camera() {
         return net.minecraft.client.Minecraft.getInstance().gameRenderer.mainCamera().position();
     }
     *///?}

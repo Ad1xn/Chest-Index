@@ -133,7 +133,7 @@ public final class LitematicaSearch {
             if (!button.equals(export)) taken.add(button);
         }
         for (AbstractWidget widget : ClientCompat.widgets(screen)) {
-            if (!widget.visible) continue;
+            if (!ClientCompat.visible(widget)) continue;
             taken.add(new LitematicaGui.Rect(
                     widget.getX(), widget.getY(), widget.getWidth(), widget.getHeight()));
         }

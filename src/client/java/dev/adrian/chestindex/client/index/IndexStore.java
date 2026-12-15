@@ -97,8 +97,8 @@ public final class IndexStore {
 
     public static boolean mayRecheckHosted() {
         Minecraft client = Minecraft.getInstance();
-        if (client == null || client.getConnection() == null) return false;
-        var chestindex = client.getConnection().getCommands().getRoot().getChild("chestindex");
+        if (client == null) return false;
+        var chestindex = dev.adrian.chestindex.client.platform.ClientCompat.serverCommand(client, "chestindex");
         return chestindex != null && chestindex.getChild("recheck") != null;
     }
 

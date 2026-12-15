@@ -10,7 +10,8 @@ import dev.adrian.chestindex.core.model.StackEntry;
 import dev.adrian.chestindex.core.net.QueryDto;
 import dev.adrian.chestindex.core.store.StringPalette;
 import dev.adrian.chestindex.core.util.BlockKey;
-import net.minecraft.commands.Commands;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.core.BlockPos;
 import dev.adrian.chestindex.platform.ItemContentsCompat;
 import net.minecraft.core.component.DataComponents;
@@ -31,6 +32,16 @@ import java.util.Locale;
 import java.util.Set;
 
 public final class QueryService {
+    // Commands.LEVEL_GAMEMASTERS is gone in 26.4; this is what it was. Held lazily so
+    // loading this class doesn't need Minecraft's registries.
+    private static final class Gamemasters {
+        static final PermissionCheck CHECK = new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER);
+    }
+
+    public static PermissionCheck gamemasters() {
+        return Gamemasters.CHECK;
+    }
+
     private static final int MAX_ITEMS = 2000;
     private static final int MAX_CONTAINERS = 128;
 
@@ -103,7 +114,7 @@ public final class QueryService {
     }
 
     private static boolean isOperator(ServerPlayer player) {
-        return Commands.LEVEL_GAMEMASTERS.check(player.permissions());
+        return gamemasters().check(player.permissions());
     }
 
     private static java.util.UUID ownerLimit(ServerPlayer player, ChestIndexConfig.Access access) {

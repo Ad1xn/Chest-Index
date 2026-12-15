@@ -556,8 +556,8 @@ public final class ContainerHighlight {
         float ease = Math.min(1.0f, TURN_EASE_PER_SECOND * seconds);
         float limit = TURN_MAX_PER_SECOND * seconds;
 
-        player.setYRot(player.getYRot() + Mth.clamp(yawGap * ease, -limit, limit));
-        player.setXRot(player.getXRot() + Mth.clamp(pitchGap * ease, -limit, limit));
+        player.setYRot(player.getYRot() + Math.clamp(yawGap * ease, -limit, limit));
+        player.setXRot(player.getXRot() + Math.clamp(pitchGap * ease, -limit, limit));
     }
 
     private void followNearest(LocalPlayer player) {

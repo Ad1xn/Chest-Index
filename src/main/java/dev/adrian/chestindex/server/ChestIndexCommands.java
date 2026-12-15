@@ -1,8 +1,13 @@
 package dev.adrian.chestindex.server;
 
 import com.mojang.brigadier.CommandDispatcher;
+//? if >=26.4 {
+/*import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
+*///?} else {
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
+//?}
 import dev.adrian.chestindex.config.ChestIndexConfig;
 import dev.adrian.chestindex.core.index.IndexQuery;
 import dev.adrian.chestindex.core.index.SearchResult;
@@ -34,12 +39,12 @@ public final class ChestIndexCommands {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("chestindex")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(QueryService.gamemasters()))
                 .then(Commands.literal("scan")
                         .executes(ctx -> scan(ctx.getSource(), LiveScanner.EVERYWHERE))
-                        .then(Commands.argument("chunkRadius", IntegerArgumentType.integer(0))
+                        .then(Commands.argument("chunkRadius", nonNegative())
                                 .executes(ctx -> scan(ctx.getSource(),
-                                        IntegerArgumentType.getInteger(ctx, "chunkRadius")))))
+                                        integer(ctx, "chunkRadius")))))
                 .then(Commands.literal("scanworld")
                         .executes(ctx -> scanWorld(ctx.getSource(), false))
                         .then(Commands.literal("override")
@@ -50,21 +55,16 @@ public final class ChestIndexCommands {
                         .executes(ctx -> recheck(ctx.getSource())))
                 .then(Commands.literal("access")
                         .executes(ctx -> showAccess(ctx.getSource()))
-                        .then(Commands.argument("tier", StringArgumentType.word())
-                                .suggests((ctx, builder) -> {
-                                    for (ChestIndexConfig.Access tier : ChestIndexConfig.Access.values()) {
-                                        builder.suggest(tier.name());
-                                    }
-                                    return builder.buildFuture();
-                                })
+                        .then(Commands.argument("tier", word())
+                                .suggests(tierSuggestions())
                                 .executes(ctx -> setAccess(ctx.getSource(),
-                                        StringArgumentType.getString(ctx, "tier")))))
+                                        string(ctx, "tier")))))
                 .then(Commands.literal("stats")
                         .executes(ctx -> stats(ctx.getSource())))
                 .then(Commands.literal("find")
-                        .then(Commands.argument("item", StringArgumentType.greedyString())
+                        .then(Commands.argument("item", greedyString())
                                 .executes(ctx -> find(ctx.getSource(),
-                                        StringArgumentType.getString(ctx, "item"))))));
+                                        string(ctx, "item"))))));
     }
 
     private static int showAccess(CommandSourceStack source) {
@@ -339,4 +339,31 @@ public final class ChestIndexCommands {
         }
         return tracker;
     }
+
+    // 26.4 only accepts Minecraft's own wrappers around Brigadier's argument types.
+    //? if >=26.4 {
+    /*private static com.mojang.brigadier.suggestion.SuggestionProvider<CommandSourceStack> tierSuggestions() {
+        return net.minecraft.commands.suggestions.SuggestLiteralString.suggestLiteral(
+                java.util.Arrays.stream(ChestIndexConfig.Access.values()).map(Enum::name).toArray(String[]::new));
+    }
+    private static com.mojang.brigadier.arguments.ArgumentType<Integer> nonNegative() { return IntegerArgument.integer(0); }
+    private static com.mojang.brigadier.arguments.ArgumentType<String> word() { return StringArgument.word(); }
+    private static com.mojang.brigadier.arguments.ArgumentType<String> greedyString() { return StringArgument.greedyString(); }
+    private static int integer(com.mojang.brigadier.context.CommandContext<?> ctx, String name) { return IntegerArgument.getInteger(ctx, name); }
+    private static String string(com.mojang.brigadier.context.CommandContext<?> ctx, String name) { return StringArgument.getString(ctx, name); }
+    *///?} else {
+    private static com.mojang.brigadier.suggestion.SuggestionProvider<CommandSourceStack> tierSuggestions() {
+        return (ctx, builder) -> {
+            for (ChestIndexConfig.Access tier : ChestIndexConfig.Access.values()) {
+                builder.suggest(tier.name());
+            }
+            return builder.buildFuture();
+        };
+    }
+    private static com.mojang.brigadier.arguments.ArgumentType<Integer> nonNegative() { return IntegerArgumentType.integer(0); }
+    private static com.mojang.brigadier.arguments.ArgumentType<String> word() { return StringArgumentType.word(); }
+    private static com.mojang.brigadier.arguments.ArgumentType<String> greedyString() { return StringArgumentType.greedyString(); }
+    private static int integer(com.mojang.brigadier.context.CommandContext<?> ctx, String name) { return IntegerArgumentType.getInteger(ctx, name); }
+    private static String string(com.mojang.brigadier.context.CommandContext<?> ctx, String name) { return StringArgumentType.getString(ctx, name); }
+    //?}
 }

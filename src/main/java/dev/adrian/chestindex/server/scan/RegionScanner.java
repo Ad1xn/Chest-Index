@@ -2,7 +2,6 @@ package dev.adrian.chestindex.server.scan;
 
 import dev.adrian.chestindex.ChestIndex;
 import net.minecraft.ChatFormatting;
-import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,6 +20,7 @@ import dev.adrian.chestindex.core.model.Origin;
 import dev.adrian.chestindex.core.util.BlockKey;
 import dev.adrian.chestindex.core.util.BuiltEvidence;
 import dev.adrian.chestindex.core.util.ShulkerMachines;
+import dev.adrian.chestindex.server.QueryService;
 import dev.adrian.chestindex.server.TrackerService;
 
 import java.io.IOException;
@@ -284,7 +284,7 @@ public final class RegionScanner {
 
             Component line = message;
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-                if (Commands.LEVEL_GAMEMASTERS.check(player.permissions())) {
+                if (QueryService.gamemasters().check(player.permissions())) {
                     player.sendSystemMessage(line);
                 }
             }

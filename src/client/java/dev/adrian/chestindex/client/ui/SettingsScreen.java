@@ -1028,7 +1028,15 @@ public final class SettingsScreen extends Screen {
         minecraft.setScreenAndShow(parent);
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        Gfx gfx = new Gfx(graphics);
+        Panel.window(gfx, panelX, panelY, panelW, panelH());
+        Panel.searchStrip(gfx, panelX, panelY + Panel.TOP_H, panelW);
+    }
+    *///?} else if >=26.1 {
     /*@Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractBackground(graphics, mouseX, mouseY, partialTick);
@@ -1046,7 +1054,15 @@ public final class SettingsScreen extends Screen {
     }
     //?}
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        draw(new Gfx(graphics), mouseX, mouseY);
+    }
+    *///?} else if >=26.1 {
     /*@Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);

@@ -144,8 +144,7 @@ public final class SlotHighlight {
 
         retire(screen.getMenu().getCarried(), wanted);
 
-        Slot hovered = ((dev.adrian.chestindex.mixin.client.ContainerScreenAccessor) screen)
-                .chestindex$hoveredSlot();
+        Slot hovered = dev.adrian.chestindex.client.platform.ClientCompat.hoveredSlot(screen);
         if (hovered != null && hovered.hasItem()) retire(hovered.getItem(), wanted);
     }
 

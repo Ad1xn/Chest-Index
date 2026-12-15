@@ -1,5 +1,14 @@
 package dev.adrian.chestindex.mixin.client;
 
+//? if >=26.4 {
+/*import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import org.spongepowered.asm.mixin.Mixin;
+
+// 26.4 builds see-through pipelines from public parts, so nothing to expose.
+@Mixin(RenderPipelines.class)
+public interface RenderPipelinesAccessor {
+}
+*///?} else {
 //? if >=26.3 {
 /*import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 *///?} else {
@@ -21,3 +30,4 @@ public interface RenderPipelinesAccessor {
         throw new AssertionError();
     }
 }
+//?}

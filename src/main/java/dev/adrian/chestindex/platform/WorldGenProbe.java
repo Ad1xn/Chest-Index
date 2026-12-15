@@ -62,7 +62,7 @@ public final class WorldGenProbe {
                 if (startChunk == null) continue;
 
                 StructureStart start = startChunk.getStartForStructure(entry.getKey());
-                if (start == null || !start.isValid()) continue;
+                if (start == null || start.getPieces().isEmpty()) continue;
 
                 if (level.structureManager().structureHasPieceAt(pos, start)) return true;
             }
