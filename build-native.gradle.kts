@@ -26,7 +26,7 @@ repositories {
 }
 
 dependencies {
-    minecraft("com.mojang:minecraft:$mcVersion")
+    minecraft("com.mojang:minecraft:${findProperty("deps.minecraft") ?: mcVersion}")
     implementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
     implementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
 

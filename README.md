@@ -4,7 +4,7 @@
 
 ChestIndex indexes containers across your Minecraft world and lets you search their contents — including containers in unloaded chunks.
 
-**Minecraft:** `1.21.11` · `26.2` · `26.3` · `26.4`  
+**Minecraft:** `1.21.11` · `26.2` · `26.3` · `26.4` · `26.4.1`  
 **Loader:** Fabric
 
 ## Features
